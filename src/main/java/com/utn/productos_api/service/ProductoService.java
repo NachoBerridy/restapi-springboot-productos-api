@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.utn.productos_api.dto.ProductoDTO;
 import com.utn.productos_api.dto.ProductoResponseDTO;
+import com.utn.productos_api.exception.ProductoNotFoundException;
 import com.utn.productos_api.model.Categoria;
 import com.utn.productos_api.model.Producto;
 import com.utn.productos_api.repository.ProductoRepository;
@@ -74,13 +75,13 @@ public class ProductoService {
      * @param id El ID del producto a actualizar
      * @param productoActualizado Los nuevos datos del producto
      * @return El producto actualizado
-     * @throws RuntimeException si el producto no existe (se reemplazará con excepción personalizada)
+     * @throws ProductoNotFoundException si el producto no existe
      */
     @Transactional
     public Producto actualizarProducto(Long id, Producto productoActualizado) {
         // Validar que el producto existe
         Producto productoExistente = productoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Producto no encontrado con ID: " + id));
+                .orElseThrow(() -> new ProductoNotFoundException(id));
         
         // Actualizar los campos
         productoExistente.setNombre(productoActualizado.getNombre());
@@ -98,13 +99,13 @@ public class ProductoService {
      * @param id El ID del producto
      * @param nuevoStock El nuevo valor del stock
      * @return El producto con el stock actualizado
-     * @throws RuntimeException si el producto no existe (se reemplazará con excepción personalizada)
+     * @throws ProductoNotFoundException si el producto no existe
      */
     @Transactional
     public Producto actualizarStock(Long id, Integer nuevoStock) {
         // Validar que el producto existe
         Producto producto = productoRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Producto no encontrado con ID: " + id));
+                .orElseThrow(() -> new ProductoNotFoundException(id));
         
         // Actualizar solo el stock
         producto.setStock(nuevoStock);
@@ -116,13 +117,13 @@ public class ProductoService {
      * Elimina un producto del sistema.
      * 
      * @param id El ID del producto a eliminar
-     * @throws RuntimeException si el producto no existe (se reemplazará con excepción personalizada)
+     * @throws ProductoNotFoundException si el producto no existe
      */
     @Transactional
     public void eliminarProducto(Long id) {
         // Validar que el producto existe antes de eliminar
         if (!productoRepository.existsById(id)) {
-            throw new RuntimeException("Producto no encontrado con ID: " + id);
+            throw new ProductoNotFoundException(id);
         }
         
         productoRepository.deleteById(id);

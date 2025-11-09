@@ -1,0 +1,230 @@
+### Variables
+@baseUrl = http://localhost:8080/api/productos
+@contentType = application/json
+
+###############################################
+# 1. Listar todos los productos
+###############################################
+GET {{baseUrl}}
+
+###############################################
+# 2. Crear producto - Electrónica
+###############################################
+POST {{baseUrl}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Laptop HP",
+  "descripcion": "Laptop 15 pulgadas con 8GB RAM",
+  "precio": 850.50,
+  "stock": 10,
+  "categoria": "ELECTRONICA"
+}
+
+###############################################
+# 3. Crear producto - Ropa
+###############################################
+POST {{baseUrl}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Remera Nike",
+  "descripcion": "Remera deportiva talle M",
+  "precio": 35.00,
+  "stock": 20,
+  "categoria": "ROPA"
+}
+
+###############################################
+# 4. Crear producto - Alimentos
+###############################################
+POST {{baseUrl}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Cafe Premium",
+  "descripcion": "Café colombiano 500g",
+  "precio": 12.50,
+  "stock": 100,
+  "categoria": "ALIMENTOS"
+}
+
+###############################################
+# 5. Crear producto - Hogar
+###############################################
+POST {{baseUrl}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Lampara LED",
+  "descripcion": "Lámpara de escritorio ajustable",
+  "precio": 45.00,
+  "stock": 15,
+  "categoria": "HOGAR"
+}
+
+###############################################
+# 6. Crear producto - Deportes
+###############################################
+POST {{baseUrl}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Pelota Futbol",
+  "descripcion": "Pelota profesional N°5",
+  "precio": 30.00,
+  "stock": 25,
+  "categoria": "DEPORTES"
+}
+
+###############################################
+# 7. Obtener producto por ID (cambiar el 1 por el ID deseado)
+###############################################
+GET {{baseUrl}}/1
+
+###############################################
+# 8. Filtrar por categoría - ELECTRONICA
+###############################################
+GET {{baseUrl}}/categoria/ELECTRONICA
+
+###############################################
+# 9. Filtrar por categoría - ROPA
+###############################################
+GET {{baseUrl}}/categoria/ROPA
+
+###############################################
+# 10. Filtrar por categoría - ALIMENTOS
+###############################################
+GET {{baseUrl}}/categoria/ALIMENTOS
+
+###############################################
+# 11. Filtrar por categoría - HOGAR
+###############################################
+GET {{baseUrl}}/categoria/HOGAR
+
+###############################################
+# 12. Filtrar por categoría - DEPORTES
+###############################################
+GET {{baseUrl}}/categoria/DEPORTES
+
+###############################################
+# 13. Actualizar producto completo (ID = 1)
+###############################################
+PUT {{baseUrl}}/1
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Laptop HP Actualizada",
+  "descripcion": "Laptop 15 pulgadas con 16GB RAM y SSD",
+  "precio": 950.00,
+  "stock": 15,
+  "categoria": "ELECTRONICA"
+}
+
+###############################################
+# 14. Actualizar solo stock (ID = 1)
+###############################################
+PATCH {{baseUrl}}/1/stock
+Content-Type: {{contentType}}
+
+{
+  "stock": 50
+}
+
+###############################################
+# 15. Eliminar producto (ID = 1)
+###############################################
+DELETE {{baseUrl}}/1
+
+###############################################
+# PRUEBAS DE VALIDACIÓN
+###############################################
+
+### Error: Nombre muy corto (menos de 3 caracteres)
+POST {{baseUrl}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "AB",
+  "descripcion": "Test",
+  "precio": 10.00,
+  "stock": 5,
+  "categoria": "ELECTRONICA"
+}
+
+### Error: Precio menor a 0.01
+POST {{baseUrl}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Producto Test",
+  "descripcion": "Test",
+  "precio": 0.00,
+  "stock": 5,
+  "categoria": "ELECTRONICA"
+}
+
+### Error: Stock negativo
+POST {{baseUrl}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Producto Test",
+  "descripcion": "Test",
+  "precio": 10.00,
+  "stock": -5,
+  "categoria": "ELECTRONICA"
+}
+
+### Error: Categoría nula
+POST {{baseUrl}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Producto Test",
+  "descripcion": "Test",
+  "precio": 10.00,
+  "stock": 5
+}
+
+### Error: Nombre vacío
+POST {{baseUrl}}
+Content-Type: {{contentType}}
+
+{
+  "nombre": "",
+  "descripcion": "Test",
+  "precio": 10.00,
+  "stock": 5,
+  "categoria": "ELECTRONICA"
+}
+
+###############################################
+# PRUEBAS DE MANEJO DE EXCEPCIONES
+###############################################
+
+### ❌ Error 404: Producto no encontrado (ID inexistente)
+GET {{baseUrl}}/9999
+
+### ❌ Error 404: Intentar actualizar producto inexistente
+PUT {{baseUrl}}/9999
+Content-Type: {{contentType}}
+
+{
+  "nombre": "Producto Inexistente",
+  "descripcion": "Este producto no existe",
+  "precio": 100.00,
+  "stock": 10,
+  "categoria": "ELECTRONICA"
+}
+
+### ❌ Error 404: Intentar actualizar stock de producto inexistente
+PATCH {{baseUrl}}/9999/stock
+Content-Type: {{contentType}}
+
+{
+  "stock": 50
+}
+
+### ❌ Error 404: Intentar eliminar producto inexistente
+DELETE {{baseUrl}}/9999

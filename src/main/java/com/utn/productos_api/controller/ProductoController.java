@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RestController;
 import com.utn.productos_api.dto.ActualizarStockDTO;
 import com.utn.productos_api.dto.ProductoDTO;
 import com.utn.productos_api.dto.ProductoResponseDTO;
+import com.utn.productos_api.exception.ProductoNotFoundException;
 import com.utn.productos_api.model.Categoria;
 import com.utn.productos_api.model.Producto;
 import com.utn.productos_api.service.ProductoService;
@@ -58,7 +59,7 @@ public class ProductoController {
     @GetMapping("/{id}")
     public ResponseEntity<ProductoResponseDTO> obtenerPorId(@PathVariable Long id) {
         Producto producto = productoService.obtenerPorId(id)
-                .orElseThrow(() -> new RuntimeException("Producto no encontrado con ID: " + id));
+                .orElseThrow(() -> new ProductoNotFoundException(id));
         ProductoResponseDTO response = productoService.convertirEntidadAResponseDTO(producto);
         return ResponseEntity.ok(response);
     }
