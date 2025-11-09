@@ -2,10 +2,13 @@ package com.utn.productos_api.service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.utn.productos_api.dto.ProductoDTO;
+import com.utn.productos_api.dto.ProductoResponseDTO;
 import com.utn.productos_api.model.Categoria;
 import com.utn.productos_api.model.Producto;
 import com.utn.productos_api.repository.ProductoRepository;
@@ -123,5 +126,52 @@ public class ProductoService {
         }
         
         productoRepository.deleteById(id);
+    }
+
+    // ==================== MÉTODOS DE MAPEO/CONVERSIÓN ====================
+
+    /**
+     * Convierte un ProductoDTO a una entidad Producto.
+     * 
+     * @param productoDTO El DTO a convertir
+     * @return La entidad Producto
+     */
+    public Producto convertirDTOAEntidad(ProductoDTO productoDTO) {
+        Producto producto = new Producto();
+        producto.setNombre(productoDTO.getNombre());
+        producto.setDescripcion(productoDTO.getDescripcion());
+        producto.setPrecio(productoDTO.getPrecio());
+        producto.setStock(productoDTO.getStock());
+        producto.setCategoria(productoDTO.getCategoria());
+        return producto;
+    }
+
+    /**
+     * Convierte una entidad Producto a ProductoResponseDTO.
+     * 
+     * @param producto La entidad a convertir
+     * @return El DTO de respuesta
+     */
+    public ProductoResponseDTO convertirEntidadAResponseDTO(Producto producto) {
+        ProductoResponseDTO responseDTO = new ProductoResponseDTO();
+        responseDTO.setId(producto.getId());
+        responseDTO.setNombre(producto.getNombre());
+        responseDTO.setDescripcion(producto.getDescripcion());
+        responseDTO.setPrecio(producto.getPrecio());
+        responseDTO.setStock(producto.getStock());
+        responseDTO.setCategoria(producto.getCategoria());
+        return responseDTO;
+    }
+
+    /**
+     * Convierte una lista de Productos a lista de ProductoResponseDTO.
+     * 
+     * @param productos Lista de entidades a convertir
+     * @return Lista de DTOs de respuesta
+     */
+    public List<ProductoResponseDTO> convertirListaAResponseDTO(List<Producto> productos) {
+        return productos.stream()
+                .map(this::convertirEntidadAResponseDTO)
+                .collect(Collectors.toList());
     }
 }
